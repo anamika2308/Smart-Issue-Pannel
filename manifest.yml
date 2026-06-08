@@ -1,0 +1,25 @@
+modules:
+  jira:issuePanel:
+    - key: smart-panel-hello-world-issue-panel
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: smart-panel
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/67617e91-4c47-4235-82c5-5f582943c023
+permissions:
+  scopes:
+    - read:jira-work
+    - read:jira-user
